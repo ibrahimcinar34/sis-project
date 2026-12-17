@@ -1,0 +1,8 @@
+build/
+.git/
+.github/
+docs/
+scripts/
+samples/
+.env
+*.md
