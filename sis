@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Small wrapper so you can type "./sis list" on the host.
+# It runs the real C++ program inside the running sis-app container.
+#
+#   ./sis add --id 1001 --name Ali --surname Yilmaz --dept CSE --email ali@school.edu
+#   ./sis import samples/students.csv     (file is sent to the container via stdin)
+#   ./sis logs                            (last lines of the application log)
+
+set -euo pipefail
+# shellcheck source=scripts/lib.sh
+source "$(dirname "$0")/scripts/lib.sh"
+
+load_env 2>/dev/null
+
+container_running "$APP_CONTAINER" ||
+    die "Application container is not running. Start the system first: ./scripts/start.sh"
+
+case "${1:-}" in
+    import)
+        file="${2:-}"
+        [[ -n "$file" && -f "$file" ]] || die "Usage: ./sis import <file.csv>"
+        docker exec -i "$APP_CONTAINER" sis import < "$file"
+        ;;
+    logs)
+        docker exec "$APP_CONTAINER" tail -n "${2:-20}" /var/log/sis/sis.log
+        ;;
+    *)
+        docker exec "$APP_CONTAINER" sis "$@"
+        ;;
+esac
