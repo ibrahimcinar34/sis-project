@@ -26,3 +26,19 @@ add_executable(sis src/main.cpp)
 target_link_libraries(sis PRIVATE sis_core)
 target_compile_definitions(sis PRIVATE SIS_VERSION="${PROJECT_VERSION}")
 target_compile_options(sis PRIVATE -Wall -Wextra -Wpedantic)
+
+option(BUILD_TESTS "Build unit and integration tests" ON)
+if(BUILD_TESTS)
+  enable_testing()
+  find_package(GTest REQUIRED)
+
+  # Unit tests: no database needed.
+  add_executable(sis_unit_tests tests/test_validator.cpp tests/test_cli.cpp)
+  target_link_libraries(sis_unit_tests PRIVATE sis_core GTest::gtest_main)
+  add_test(NAME unit_tests COMMAND sis_unit_tests)
+
+  # Integration tests: need a running PostgreSQL (DB_* environment variables).
+  add_executable(sis_integration_tests tests/test_repository.cpp)
+  target_link_libraries(sis_integration_tests PRIVATE sis_core GTest::gtest_main)
+  add_test(NAME integration_tests COMMAND sis_integration_tests)
+endif()
