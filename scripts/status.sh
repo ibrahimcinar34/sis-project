@@ -5,6 +5,8 @@ set -euo pipefail
 # shellcheck source=scripts/lib.sh
 source "$(dirname "$0")/lib.sh"
 
+trap 'warn "status.sh failed on line $LINENO"' ERR
+
 require_docker
 load_env
 
