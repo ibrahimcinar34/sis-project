@@ -10,6 +10,8 @@ set -euo pipefail
 # shellcheck source=scripts/lib.sh
 source "$(dirname "$0")/scripts/lib.sh"
 
+trap 'warn "sis wrapper failed on line $LINENO"' ERR
+
 load_env 2>/dev/null
 
 container_running "$APP_CONTAINER" ||
@@ -19,12 +21,13 @@ case "${1:-}" in
     import)
         file="${2:-}"
         [[ -n "$file" && -f "$file" ]] || die "Usage: ./sis import <file.csv>"
-        docker exec -i "$APP_CONTAINER" sis import < "$file"
+        exec docker exec -i "$APP_CONTAINER" sis import < "$file"
         ;;
     logs)
-        docker exec "$APP_CONTAINER" tail -n "${2:-20}" /var/log/sis/sis.log
+        exec docker exec "$APP_CONTAINER" tail -n "${2:-20}" /var/log/sis/sis.log
         ;;
     *)
-        docker exec "$APP_CONTAINER" sis "$@"
+        # exec: the exit code of the C++ program is returned unchanged
+        exec docker exec "$APP_CONTAINER" sis "$@"
         ;;
 esac
