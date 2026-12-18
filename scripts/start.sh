@@ -90,7 +90,9 @@ if [[ "$PULL" == true ]]; then
     docker pull "$IMAGE"
 else
     log "building $IMAGE (cached layers make this fast the second time)"
-    docker build -t "$IMAGE" "$PROJECT_ROOT"
+    # Without attestations the image ID stays the same when nothing changed,
+    # so a second run does not recreate the app container (see step 6).
+    BUILDX_NO_DEFAULT_ATTESTATIONS=1 docker build -t "$IMAGE" "$PROJECT_ROOT"
 fi
 ok "image $IMAGE ready"
 
