@@ -109,6 +109,20 @@ GitHub Actions (`.github/workflows/ci.yml`) runs on every push and pull request:
 - Every change goes through a Pull Request with a self-review checklist
 - Tasks: GitHub Issues + GitHub Projects board; notes in the GitHub Wiki
 
+## References
+
+External libraries, images and documentation used in this project:
+
+- libpqxx — C++ client library for PostgreSQL: https://github.com/jtv/libpqxx , https://libpqxx.readthedocs.io
+- PostgreSQL official Docker image: https://hub.docker.com/_/postgres
+- PostgreSQL documentation (`pg_isready`, constraints, transactions): https://www.postgresql.org/docs/current/
+- GoogleTest: https://github.com/google/googletest
+- Docker documentation (bridge networks, volumes, multi-stage builds): https://docs.docker.com/
+- ShellCheck: https://www.shellcheck.net/
+- GitHub Actions used in CI: `actions/checkout`, `docker/setup-qemu-action`, `docker/setup-buildx-action`,
+  `docker/login-action`, `docker/build-push-action`
+- System Programming course lab worksheets (Docker images, networking and storage)
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
