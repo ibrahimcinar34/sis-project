@@ -19,7 +19,7 @@
 | 5 | `./sis add --id 1002 --name Ayse --surname Demir --dept EEE --email ayse@school.edu` | |
 | 6 | `./sis list` | **Read**. |
 | 7 | `./sis add --id 1003 --name Can --surname Ak --dept CSE --email wrong` | Validation: clear message, exit code 2, nothing written. |
-| 8 | `./sis add --id 1001 --name X --surname Y --dept CSE --email x@school.edu` | Duplicate ID: PostgreSQL unique error turned into a readable message. |
+| 8 | `./sis add --id 1001 --name Veli --surname Kara --dept CSE --email veli@school.edu` | Duplicate ID: PostgreSQL unique error turned into a readable message. |
 | 9 | `./sis update --id 1001 --email ali.yilmaz@school.edu` | **Update**: only the given field changes (COALESCE). |
 | 10 | `./sis delete --id 1002` then `./sis list` | **Delete**. |
 | 11 | `cat samples/students_bad.csv` then `./sis import samples/students_bad.csv` | Line 4 is invalid → **rollback**. |
